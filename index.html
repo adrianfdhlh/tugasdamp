@@ -1,0 +1,1461 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portofolio — Mahasiswa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      :root {
+        --bg: #0a0f1e;
+        --surface: #111827;
+        --border: #1e2a40;
+        --cyan: #00e5ff;
+        --cyan-dim: rgba(0, 229, 255, 0.12);
+        --white: #f0f4ff;
+        --muted: #8892a4;
+        --font-display: "Playfair Display", serif;
+        --font-body: "Inter", sans-serif;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: var(--bg);
+        color: var(--white);
+        font-family: var(--font-body);
+        font-size: 16px;
+        line-height: 1.7;
+        overflow-x: hidden;
+      }
+      ::selection {
+        background: var(--cyan);
+        color: var(--bg);
+      }
+
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--bg);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--cyan);
+        border-radius: 3px;
+      }
+
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1.2rem 5%;
+        background: rgba(10, 15, 30, 0.85);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--border);
+        transition: padding 0.3s;
+      }
+      .nav-logo {
+        font-family: var(--font-display);
+        font-size: 1.4rem;
+        color: var(--cyan);
+        letter-spacing: 0.04em;
+        text-decoration: none;
+      }
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+        list-style: none;
+      }
+      .nav-links a {
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 0.875rem;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        transition: color 0.2s;
+      }
+      .nav-links a:hover,
+      .nav-links a:focus {
+        color: var(--cyan);
+        outline: none;
+      }
+      .nav-links a:focus-visible {
+        outline: 2px solid var(--cyan);
+        border-radius: 2px;
+      }
+
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+        background: none;
+        border: none;
+        padding: 4px;
+      }
+      .hamburger span {
+        display: block;
+        width: 24px;
+        height: 2px;
+        background: var(--white);
+        border-radius: 2px;
+        transition:
+          transform 0.3s,
+          opacity 0.3s;
+      }
+      .hamburger.open span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+      }
+      .hamburger.open span:nth-child(2) {
+        opacity: 0;
+      }
+      .hamburger.open span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+      }
+
+      #hero {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        padding: 0 10% 0 10%;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero-bg-line {
+        position: absolute;
+        top: 0;
+        right: 15%;
+        width: 1px;
+        height: 100%;
+        background: linear-gradient(
+          to bottom,
+          transparent,
+          var(--cyan),
+          transparent
+        );
+        opacity: 0.18;
+      }
+      .hero-bg-line2 {
+        position: absolute;
+        top: 0;
+        right: 30%;
+        width: 1px;
+        height: 100%;
+        background: linear-gradient(
+          to bottom,
+          transparent,
+          var(--cyan),
+          transparent
+        );
+        opacity: 0.07;
+      }
+      .hero-eyebrow {
+        font-size: 0.8rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--cyan);
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+      }
+      .hero-eyebrow::before {
+        content: "";
+        display: block;
+        width: 2.5rem;
+        height: 1px;
+        background: var(--cyan);
+      }
+      .hero-name {
+        font-family: var(--font-display);
+        font-size: clamp(3.2rem, 9vw, 8rem);
+        font-weight: 900;
+        line-height: 0.95;
+        margin-bottom: 0.5rem;
+        letter-spacing: -0.02em;
+      }
+      .hero-name .accent {
+        color: var(--cyan);
+      }
+      .hero-tagline {
+        font-size: clamp(1rem, 2.5vw, 1.3rem);
+        color: var(--muted);
+        max-width: 480px;
+        margin: 1.4rem 0 2.4rem;
+        font-weight: 300;
+      }
+      .hero-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.7rem;
+        padding: 0.85rem 2rem;
+        border: 1px solid var(--cyan);
+        color: var(--cyan);
+        text-decoration: none;
+        font-size: 0.875rem;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        transition:
+          background 0.2s,
+          color 0.2s;
+        border-radius: 2px;
+      }
+      .hero-cta:hover {
+        background: var(--cyan);
+        color: var(--bg);
+      }
+      .hero-cta:focus-visible {
+        outline: 2px solid var(--cyan);
+        outline-offset: 4px;
+      }
+      .hero-cta svg {
+        transition: transform 0.2s;
+      }
+      .hero-cta:hover svg {
+        transform: translateX(4px);
+      }
+      .scroll-hint {
+        position: absolute;
+        bottom: 2.5rem;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--muted);
+        font-size: 0.7rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        animation: bounce 2.4s ease-in-out infinite;
+      }
+      .scroll-hint::after {
+        content: "";
+        width: 1px;
+        height: 3rem;
+        background: linear-gradient(to bottom, var(--muted), transparent);
+      }
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: translateX(-50%) translateY(0);
+        }
+        50% {
+          transform: translateX(-50%) translateY(6px);
+        }
+      }
+
+      section {
+        padding: 6rem 10%;
+      }
+      .section-label {
+        font-size: 0.72rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--cyan);
+        margin-bottom: 0.6rem;
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+      }
+      .section-label::before {
+        content: "";
+        width: 1.5rem;
+        height: 1px;
+        background: var(--cyan);
+      }
+      .section-title {
+        font-family: var(--font-display);
+        font-size: clamp(2rem, 4vw, 3rem);
+        font-weight: 700;
+        margin-bottom: 1rem;
+        line-height: 1.15;
+      }
+      .section-divider {
+        width: 3rem;
+        height: 2px;
+        background: var(--cyan);
+        margin: 1rem 0 3rem;
+      }
+
+      #about {
+        background: var(--surface);
+      }
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 1.6fr;
+        gap: 4rem;
+        align-items: start;
+      }
+      .about-img-wrapper {
+        position: relative;
+      }
+      .about-img-frame {
+        width: 100%;
+        aspect-ratio: 3/4;
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        overflow: hidden;
+        background: var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .about-img-frame svg {
+        opacity: 0.25;
+      }
+      .about-img-accent {
+        position: absolute;
+        bottom: -1rem;
+        right: -1rem;
+        width: 60%;
+        height: 60%;
+        border: 1px solid var(--cyan);
+        border-radius: 4px;
+        opacity: 0.3;
+        z-index: -1;
+      }
+      .about-text p {
+        color: var(--muted);
+        margin-bottom: 1.2rem;
+        font-weight: 300;
+      }
+      .about-text p strong {
+        color: var(--white);
+        font-weight: 500;
+      }
+      .about-stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+        margin-top: 2.5rem;
+      }
+      .stat {
+        border-left: 2px solid var(--cyan);
+        padding-left: 1rem;
+      }
+      .stat-num {
+        font-family: var(--font-display);
+        font-size: 2.2rem;
+        color: var(--cyan);
+        line-height: 1;
+      }
+      .stat-label {
+        font-size: 0.78rem;
+        color: var(--muted);
+        letter-spacing: 0.08em;
+        margin-top: 0.2rem;
+      }
+
+      /* ── Skills ── */
+      #skills {
+      }
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 1.5rem;
+      }
+      .skill-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 1.8rem;
+        transition:
+          border-color 0.25s,
+          transform 0.25s;
+      }
+      .skill-card:hover {
+        border-color: var(--cyan);
+        transform: translateY(-4px);
+      }
+      .skill-icon {
+        width: 3rem;
+        height: 3rem;
+        background: var(--cyan-dim);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1rem;
+        color: var(--cyan);
+      }
+      .skill-name {
+        font-weight: 600;
+        margin-bottom: 0.4rem;
+      }
+      .skill-desc {
+        font-size: 0.875rem;
+        color: var(--muted);
+      }
+      .skill-bar-wrap {
+        margin-top: 1rem;
+        background: var(--border);
+        border-radius: 99px;
+        height: 3px;
+        overflow: hidden;
+      }
+      .skill-bar {
+        height: 100%;
+        background: var(--cyan);
+        border-radius: 99px;
+        transition: width 1s ease;
+      }
+
+      /* ── Projects ── */
+      #projects {
+        background: var(--surface);
+      }
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 2rem;
+      }
+      .project-card {
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        overflow: hidden;
+        background: var(--bg);
+        transition:
+          border-color 0.25s,
+          transform 0.25s;
+      }
+      .project-card:hover {
+        border-color: var(--cyan);
+        transform: translateY(-6px);
+      }
+      .project-thumb {
+        width: 100%;
+        aspect-ratio: 16/9;
+        background: linear-gradient(135deg, #0a0f1e 0%, #1b2138 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .project-thumb-label {
+        font-family: var(--font-display);
+        font-size: 1.6rem;
+        color: var(--cyan);
+        opacity: 0.35;
+        letter-spacing: 0.1em;
+      }
+      .project-thumb .tag-overlay {
+        position: absolute;
+        top: 0.8rem;
+        left: 0.8rem;
+        font-size: 0.68rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        background: var(--cyan);
+        color: var(--bg);
+        padding: 0.2rem 0.6rem;
+        border-radius: 2px;
+      }
+      .project-body {
+        padding: 1.5rem;
+      }
+      .project-title {
+        font-weight: 600;
+        font-size: 1.05rem;
+        margin-bottom: 0.5rem;
+      }
+      .project-desc {
+        font-size: 0.875rem;
+        color: var(--muted);
+        margin-bottom: 1.2rem;
+      }
+      .project-links {
+        display: flex;
+        gap: 1rem;
+      }
+      .project-link {
+        font-size: 0.78rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--cyan);
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+        transition: gap 0.2s;
+      }
+      .project-link:hover {
+        gap: 0.5rem;
+      }
+      .project-link:focus-visible {
+        outline: 2px solid var(--cyan);
+        border-radius: 2px;
+      }
+
+      /* ── Contact ── */
+      #contact {
+      }
+      .contact-wrap {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: start;
+      }
+      .contact-info p {
+        color: var(--muted);
+        font-weight: 300;
+        max-width: 360px;
+        margin-bottom: 2rem;
+      }
+      .contact-detail {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem 0;
+        border-bottom: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+      .contact-detail .icon {
+        width: 2.2rem;
+        height: 2.2rem;
+        border: 1px solid var(--border);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--cyan);
+        flex-shrink: 0;
+      }
+      .contact-form {
+        display: flex;
+        flex-direction: column;
+        gap: 1.2rem;
+      }
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+      }
+      .form-group label {
+        font-size: 0.78rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .form-group input,
+      .form-group textarea {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        padding: 0.85rem 1rem;
+        color: var(--white);
+        font-family: var(--font-body);
+        font-size: 0.9rem;
+        transition: border-color 0.2s;
+        resize: none;
+      }
+      .form-group input:focus,
+      .form-group textarea:focus {
+        outline: none;
+        border-color: var(--cyan);
+      }
+      .form-group textarea {
+        min-height: 130px;
+      }
+      .btn-send {
+        align-self: flex-start;
+        padding: 0.85rem 2.2rem;
+        background: var(--cyan);
+        color: var(--bg);
+        border: none;
+        border-radius: 3px;
+        font-family: var(--font-body);
+        font-size: 0.875rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition:
+          opacity 0.2s,
+          transform 0.15s;
+      }
+      .btn-send:hover {
+        opacity: 0.88;
+        transform: translateY(-2px);
+      }
+      .btn-send:focus-visible {
+        outline: 2px solid var(--cyan);
+        outline-offset: 4px;
+      }
+
+      /* ── Footer ── */
+      footer {
+        border-top: 1px solid var(--border);
+        padding: 2.5rem 10%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: var(--muted);
+        font-size: 0.82rem;
+      }
+      .footer-socials {
+        display: flex;
+        gap: 1.2rem;
+      }
+      .footer-socials a {
+        color: var(--muted);
+        text-decoration: none;
+        width: 2.2rem;
+        height: 2.2rem;
+        border: 1px solid var(--border);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition:
+          border-color 0.2s,
+          color 0.2s;
+      }
+      .footer-socials a:hover,
+      .footer-socials a:focus-visible {
+        border-color: var(--cyan);
+        color: var(--cyan);
+      }
+      .footer-socials a:focus-visible {
+        outline: 2px solid var(--cyan);
+      }
+
+      /* ── Animations ── */
+      .reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        transition:
+          opacity 0.65s ease,
+          transform 0.65s ease;
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* ── Responsive ── */
+      @media (max-width: 900px) {
+        section {
+          padding: 4.5rem 6%;
+        }
+        #hero {
+          padding: 0 6%;
+        }
+        .about-grid {
+          grid-template-columns: 1fr;
+        }
+        .about-img-wrapper {
+          max-width: 260px;
+        }
+        .contact-wrap {
+          grid-template-columns: 1fr;
+          gap: 2.5rem;
+        }
+      }
+      @media (max-width: 620px) {
+        .nav-links {
+          display: none;
+          flex-direction: column;
+          gap: 0;
+          position: fixed;
+          top: 60px;
+          left: 0;
+          right: 0;
+          background: var(--surface);
+          border-bottom: 1px solid var(--border);
+          padding: 1rem 6%;
+        }
+        .nav-links.open {
+          display: flex;
+        }
+        .nav-links a {
+          padding: 0.8rem 0;
+          border-bottom: 1px solid var(--border);
+          font-size: 0.95rem;
+        }
+        .hamburger {
+          display: flex;
+        }
+        .about-stats {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        footer {
+          flex-direction: column;
+          gap: 1rem;
+          text-align: center;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Nav -->
+    <nav aria-label="Navigasi utama">
+      <a href="#hero" class="nav-logo" aria-label="Halaman utama">A.R</a>
+      <button
+        class="hamburger"
+        aria-label="Toggle menu"
+        aria-expanded="false"
+        id="hamburger"
+      >
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks" role="list">
+        <li><a href="#about">Tentang</a></li>
+        <li><a href="#skills">Keahlian</a></li>
+        <li><a href="#projects">Proyek</a></li>
+        <li><a href="#contact">Kontak</a></li>
+      </ul>
+    </nav>
+
+    <!-- Hero -->
+    <section id="hero" aria-label="Hero — pengenalan">
+      <div class="hero-bg-line" aria-hidden="true"></div>
+      <div class="hero-bg-line2" aria-hidden="true"></div>
+      <p class="hero-eyebrow">Portofolio Digital</p>
+      <h1 class="hero-name">Hadrian<br /><span class="accent">Rafif.</span></h1>
+      <p class="hero-tagline">
+        Mahasiswa Sistem Informasi yang membangun antarmuka yang bersih,
+        fungsional, dan menyenangkan untuk digunakan.
+      </p>
+      <a href="#projects" class="hero-cta">
+        Lihat Proyek Saya
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 16 16"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M3 8h10M9 4l4 4-4 4"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </a>
+      <div class="scroll-hint" aria-hidden="true">Gulir</div>
+    </section>
+
+    <!-- About -->
+    <section id="about" aria-labelledby="about-title">
+      <div class="reveal">
+        <p class="section-label">Siapa Saya</p>
+        <h2 class="section-title" id="about-title">Tentang Saya</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="about-grid reveal">
+        <div class="about-img-wrapper">
+          <div class="about-img-frame">
+            <svg
+              width="80"
+              height="80"
+              viewBox="0 0 80 80"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <circle
+                cx="40"
+                cy="30"
+                r="16"
+                stroke="#00E5FF"
+                stroke-width="1.5"
+              />
+              <path
+                d="M12 72c0-15.464 12.536-28 28-28s28 12.536 28 28"
+                stroke="#00E5FF"
+                stroke-width="1.5"
+              />
+            </svg>
+          </div>
+          <div class="about-img-accent" aria-hidden="true"></div>
+        </div>
+        <div class="about-text">
+          <p>
+            Halo! Saya <strong>Hadrian Rafif Fadhilah </strong>, mahasiswa
+            semester dua jurusan Sistem Informasi. Saya memiliki ketertarikan
+            mendalam pada pengembangan web dan desain antarmuka pengguna
+            (UI/UX).
+          </p>
+          <p>
+            Saya percaya bahwa website yang baik bukan hanya soal tampilan,
+            tetapi juga soal <strong>bagaimana pengguna merasakannya</strong> —
+            mudah digunakan, cepat, dan dapat diakses oleh semua orang.
+          </p>
+          <p>
+            Di luar kuliah, saya aktif mengerjakan proyek freelance,
+            berkontribusi pada komunitas open-source, dan terus belajar
+            teknologi web terkini.
+          </p>
+          <div class="about-stats" aria-label="Statistik singkat">
+            <div class="stat">
+              <p class="stat-num">1+</p>
+              <p class="stat-label">Tahun Coding</p>
+            </div>
+            <div class="stat">
+              <p class="stat-num">5</p>
+              <p class="stat-label">Proyek Selesai</p>
+            </div>
+            <div class="stat">
+              <p class="stat-num">5</p>
+              <p class="stat-label">Klien Puas</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" aria-labelledby="skills-title">
+      <div class="reveal">
+        <p class="section-label">Kemampuan Teknis</p>
+        <h2 class="section-title" id="skills-title">Keahlian Saya</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="skills-grid">
+        <!-- card 1 -->
+        <div class="skill-card reveal" tabindex="0">
+          <div class="skill-icon" aria-hidden="true">
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <polyline points="16 18 22 12 16 6" />
+              <polyline points="8 6 2 12 8 18" />
+            </svg>
+          </div>
+          <p class="skill-name">HTML & CSS</p>
+          <p class="skill-desc">
+            Membangun struktur halaman semantik dan styling responsif yang
+            bersih.
+          </p>
+          <div class="skill-bar-wrap">
+            <div
+              class="skill-bar"
+              style="width: 90%"
+              role="progressbar"
+              aria-valuenow="90"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-label="HTML CSS 90%"
+            ></div>
+          </div>
+        </div>
+        <!-- card 2 -->
+        <div class="skill-card reveal" tabindex="0">
+          <div class="skill-icon" aria-hidden="true">
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 2L2 7l10 5 10-5-10-5z" />
+              <path d="M2 17l10 5 10-5" />
+              <path d="M2 12l10 5 10-5" />
+            </svg>
+          </div>
+          <p class="skill-name">JavaScript & React</p>
+          <p class="skill-desc">
+            Membuat antarmuka interaktif dan komponen yang dapat digunakan
+            kembali.
+          </p>
+          <div class="skill-bar-wrap">
+            <div
+              class="skill-bar"
+              style="width: 80%"
+              role="progressbar"
+              aria-valuenow="80"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-label="JavaScript React 80%"
+            ></div>
+          </div>
+        </div>
+        <!-- card 3 -->
+        <div class="skill-card reveal" tabindex="0">
+          <div class="skill-icon" aria-hidden="true">
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="2" y="3" width="20" height="14" rx="2" />
+              <line x1="8" y1="21" x2="16" y2="21" />
+              <line x1="12" y1="17" x2="12" y2="21" />
+            </svg>
+          </div>
+          <p class="skill-name">UI/UX Design</p>
+          <p class="skill-desc">
+            Menerapkan prinsip desain antarmuka untuk pengalaman pengguna yang
+            optimal.
+          </p>
+          <div class="skill-bar-wrap">
+            <div
+              class="skill-bar"
+              style="width: 75%"
+              role="progressbar"
+              aria-valuenow="75"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-label="UI UX 75%"
+            ></div>
+          </div>
+        </div>
+        <!-- card 4 -->
+        <div class="skill-card reveal" tabindex="0">
+          <div class="skill-icon" aria-hidden="true">
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <ellipse cx="12" cy="5" rx="9" ry="3" />
+              <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
+              <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+            </svg>
+          </div>
+          <p class="skill-name">PHP & MySQL</p>
+          <p class="skill-desc">
+            Mengembangkan aplikasi web berbasis server dengan pengelolaan
+            database.
+          </p>
+          <div class="skill-bar-wrap">
+            <div
+              class="skill-bar"
+              style="width: 70%"
+              role="progressbar"
+              aria-valuenow="70"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-label="PHP MySQL 70%"
+            ></div>
+          </div>
+        </div>
+        <!-- card 5 -->
+        <div class="skill-card reveal" tabindex="0">
+          <div class="skill-icon" aria-hidden="true">
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <line x1="2" y1="12" x2="22" y2="12" />
+              <path
+                d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
+              />
+            </svg>
+          </div>
+          <p class="skill-name">Git & GitHub</p>
+          <p class="skill-desc">
+            Mengelola versi kode dan kolaborasi proyek menggunakan version
+            control.
+          </p>
+          <div class="skill-bar-wrap">
+            <div
+              class="skill-bar"
+              style="width: 85%"
+              role="progressbar"
+              aria-valuenow="85"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-label="Git GitHub 85%"
+            ></div>
+          </div>
+        </div>
+        <!-- card 6 -->
+        <div class="skill-card reveal" tabindex="0">
+          <div class="skill-icon" aria-hidden="true">
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 20h9" />
+              <path
+                d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"
+              />
+            </svg>
+          </div>
+          <p class="skill-name">Figma</p>
+          <p class="skill-desc">
+            Membuat wireframe, mockup, dan prototipe interaktif sebelum coding.
+          </p>
+          <div class="skill-bar-wrap">
+            <div
+              class="skill-bar"
+              style="width: 72%"
+              role="progressbar"
+              aria-valuenow="72"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-label="Figma 72%"
+            ></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" aria-labelledby="projects-title">
+      <div class="reveal">
+        <p class="section-label">Karya Pilihan</p>
+        <h2 class="section-title" id="projects-title">Proyek Saya</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="projects-grid">
+        <article class="project-card reveal" tabindex="0">
+          <div class="project-thumb">
+            <span class="tag-overlay">Web App</span>
+            <span class="project-thumb-label">TaskFlow</span>
+          </div>
+          <div class="project-body">
+            <p class="project-title">TaskFlow — Manajemen Tugas</p>
+            <p class="project-desc">
+              Aplikasi to-do list berbasis web dengan fitur drag-and-drop,
+              kategori, dan pengingat berbasis waktu.
+            </p>
+            <div class="project-links">
+              <a href="#" class="project-link">
+                Live Demo
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 12 12"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M1 11 11 1M5 1h6v6"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+              <a href="#" class="project-link">
+                GitHub
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 12 12"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M1 11 11 1M5 1h6v6"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card reveal" tabindex="0">
+          <div class="project-thumb">
+            <span class="tag-overlay">E-Commerce</span>
+            <span class="project-thumb-label">ShopIn</span>
+          </div>
+          <div class="project-body">
+            <p class="project-title">ShopIn — Toko Online UMKM</p>
+            <p class="project-desc">
+              Platform e-commerce sederhana untuk UMKM lokal dengan sistem
+              keranjang dan pembayaran COD.
+            </p>
+            <div class="project-links">
+              <a href="#" class="project-link"
+                >Live Demo
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 12 12"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M1 11 11 1M5 1h6v6"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg
+              ></a>
+              <a href="#" class="project-link"
+                >GitHub
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 12 12"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M1 11 11 1M5 1h6v6"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg
+              ></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card reveal" tabindex="0">
+          <div class="project-thumb">
+            <span class="tag-overlay">Dashboard</span>
+            <span class="project-thumb-label">DataVis</span>
+          </div>
+          <div class="project-body">
+            <p class="project-title">DataVis — Dashboard Akademik</p>
+            <p class="project-desc">
+              Dashboard visualisasi data nilai dan kehadiran mahasiswa dengan
+              grafik interaktif berbasis Chart.js.
+            </p>
+            <div class="project-links">
+              <a href="#" class="project-link"
+                >Live Demo
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 12 12"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M1 11 11 1M5 1h6v6"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg
+              ></a>
+              <a href="#" class="project-link"
+                >GitHub
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 12 12"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M1 11 11 1M5 1h6v6"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg
+              ></a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="reveal">
+        <p class="section-label">Mari Terhubung</p>
+        <h2 class="section-title" id="contact-title">Hubungi Saya</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="contact-wrap reveal">
+        <div class="contact-info">
+          <p>
+            Punya ide proyek, pertanyaan tentang pekerjaan, atau sekadar ingin
+            menyapa? Kirimkan pesan dan saya akan membalas secepatnya.
+          </p>
+          <div class="contact-detail">
+            <div class="icon" aria-hidden="true">
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+                />
+                <polyline points="22,6 12,13 2,6" />
+              </svg>
+            </div>
+            <span>hrfl2007@gmail.com</span>
+          </div>
+          <div class="contact-detail">
+            <div class="icon" aria-hidden="true">
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+            </div>
+            <span>Malang, Jawa Timur</span>
+          </div>
+          <div class="contact-detail">
+            <div class="icon" aria-hidden="true">
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"
+                />
+              </svg>
+            </div>
+            <span>+62 8788 8854 6259</span>
+          </div>
+        </div>
+        <div class="contact-form" role="form" aria-label="Form pesan">
+          <div class="form-group">
+            <label for="name">Nama Lengkap</label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              placeholder="Nama Anda"
+              autocomplete="name"
+            />
+          </div>
+          <div class="form-group">
+            <label for="email">Alamat Email</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="email@gmail.com"
+              autocomplete="email"
+            />
+          </div>
+          <div class="form-group">
+            <label for="message">Pesan</label>
+            <textarea
+              id="message"
+              name="message"
+              placeholder="Tulis pesan Anda di sini..."
+            ></textarea>
+          </div>
+          <button class="btn-send" type="button" onclick="handleSend()">
+            Kirim Pesan
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <p>© 2026 Hadrian Rafif Fadhilah. Dibuat dengan ❤️ untuk tugas UAS.</p>
+      <nav class="footer-socials" aria-label="Tautan sosial media">
+        <a href="#" aria-label="GitHub">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path
+              d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
+            />
+          </svg>
+        </a>
+        <a href="#" aria-label="LinkedIn">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path
+              d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
+            />
+            <rect x="2" y="9" width="4" height="12" />
+            <circle cx="4" cy="4" r="2" />
+          </svg>
+        </a>
+        <a href="#" aria-label="Instagram">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+          </svg>
+        </a>
+      </nav>
+    </footer>
+
+    <script>
+      // ── Hamburger menu ──
+      const hamburger = document.getElementById("hamburger");
+      const navLinks = document.getElementById("navLinks");
+      hamburger.addEventListener("click", () => {
+        const open = navLinks.classList.toggle("open");
+        hamburger.classList.toggle("open", open);
+        hamburger.setAttribute("aria-expanded", open);
+      });
+      // close on link click
+      navLinks.querySelectorAll("a").forEach((a) => {
+        a.addEventListener("click", () => {
+          navLinks.classList.remove("open");
+          hamburger.classList.remove("open");
+          hamburger.setAttribute("aria-expanded", false);
+        });
+      });
+
+      // ── Intersection Observer — reveal animation ──
+      const reveals = document.querySelectorAll(".reveal");
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry, i) => {
+            if (entry.isIntersecting) {
+              // stagger children of grids
+              entry.target.style.transitionDelay = `${(i % 6) * 80}ms`;
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 },
+      );
+      reveals.forEach((el) => observer.observe(el));
+
+      // ── Active nav highlight ──
+      const sections = document.querySelectorAll("section[id]");
+      const navAs = document.querySelectorAll(".nav-links a");
+      const highlightNav = () => {
+        let current = "";
+        sections.forEach((s) => {
+          if (window.scrollY >= s.offsetTop - 100) current = s.id;
+        });
+        navAs.forEach((a) => {
+          a.style.color =
+            a.getAttribute("href") === `#${current}` ? "var(--cyan)" : "";
+        });
+      };
+      window.addEventListener("scroll", highlightNav, { passive: true });
+
+      // ── Contact send handler ──
+      function handleSend() {
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const msg = document.getElementById("message").value.trim();
+        if (!name || !email || !msg) {
+          alert("Harap isi semua kolom terlebih dahulu.");
+          return;
+        }
+        // Simulasi pengiriman
+        alert(
+          `Terima kasih, ${name}! Pesan Anda telah diterima. Saya akan segera menghubungi Anda.`,
+        );
+        document.getElementById("name").value = "";
+        document.getElementById("email").value = "";
+        document.getElementById("message").value = "";
+      }
+    </script>
+  </body>
+</html>
